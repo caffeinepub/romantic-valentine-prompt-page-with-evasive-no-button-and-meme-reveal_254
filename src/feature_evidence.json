@@ -1,0 +1,114 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-romantic-valentine-prompt-ui-that-asks-the-question-will-you-be-my-valentine-and-presents-exactly-two-options-yes-and-no",
+      "featureTitle": "Create a single-page romantic Valentine prompt UI that asks the question \"Will you be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\".",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-evasive-no-button-interaction-when-the-user-hovers-over-the-no-button-and-on-touch-interactions-for-ipad-the-button-moves-to-a-different-position-so-it-cannot-be-clicked",
+      "featureTitle": "Implement an evasive \"No\" button interaction: when the user hovers over the \"No\" button (and on touch interactions for iPad), the button moves to a different position so it cannot be clicked.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-yes-flow-when-the-user-clicks-taps-yes-show-a-meme-image-and-the-text-good-choice",
+      "featureTitle": "Implement the \"Yes\" flow: when the user clicks/taps \"Yes\", show a meme image and the text \"Good choice\".",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-romantic-theme-using-a-pink-and-white-color-scheme-with-a-simple-clean-layout-and-romantic-styling-typography-spacing-subtle-decorative-accents",
+      "featureTitle": "Apply a consistent romantic theme using a pink and white color scheme, with a simple, clean layout and romantic styling (typography, spacing, subtle decorative accents).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-page-is-fully-interactive-and-works-well-on-ipad-chrome-responsive-layout-touch-friendly-button-sizes-and-no-reliance-on-hover-only-interactions-for-core-behavior",
+      "featureTitle": "Ensure the page is fully interactive and works well on iPad Chrome: responsive layout, touch-friendly button sizes, and no reliance on hover-only interactions for core behavior.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-meme-image-as-a-static-frontend-asset-under-frontend-public-assets-generated-and-render-it-in-the-yes-confirmation-view",
+      "featureTitle": "Add the required meme image as a static frontend asset under frontend/public/assets/generated and render it in the \"Yes\" confirmation view.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "kind": "build_request",
+  "title": "Romantic Valentine prompt page with evasive No button and meme reveal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page romantic Valentine prompt UI that asks the question \"Will you be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an interactive web page... to ask her to be my Valentine.\nThere should be two options: Yes or No."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page displays the question text: \"Will you be my Valentine?\"",
+        "Two buttons are visible: \"Yes\" and \"No\"",
+        "No additional primary actions or navigation are present"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an evasive \"No\" button interaction: when the user hovers over the \"No\" button (and on touch interactions for iPad), the button moves to a different position so it cannot be clicked.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she hovers her cursor over No, it should move away so she cannot click it, forcing her to click only on Yes."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto/near the \"No\" button causes it to reposition away before it can be clicked",
+        "On iPad/touch devices, attempting to tap the \"No\" button causes it to reposition away (e.g., on touchstart/pointerdown)",
+        "The \"No\" button remains visible on-screen (does not disappear permanently) and does not move outside the viewport"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the \"Yes\" flow: when the user clicks/taps \"Yes\", show a meme image and the text \"Good choice\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image telling her \"Good choice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking/tapping \"Yes\" replaces (or overlays) the prompt with a meme image",
+        "The text \"Good choice\" is clearly visible alongside the meme image",
+        "After clicking \"Yes\", the UI stays in the confirmed state (no accidental reset)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a consistent romantic theme using a pink and white color scheme, with a simple, clean layout and romantic styling (typography, spacing, subtle decorative accents).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The page should be simple, romantic-themed...",
+          "The page should be themed romantically with a pink and white color scheme"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The primary background and UI styling use a pink-and-white palette",
+        "Layout is centered and visually simple (single purpose screen)",
+        "Typography and UI accents feel cohesive and romantic without adding extra features"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Ensure the page is fully interactive and works well on iPad Chrome: responsive layout, touch-friendly button sizes, and no reliance on hover-only interactions for core behavior.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...so that I can easily run it on my iPad using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI fits and remains usable on common iPad viewport sizes in portrait and landscape",
+        "Buttons meet touch-friendly sizing (no tiny tap targets)",
+        "All key interactions (No evasion, Yes reveal) work using touch input"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add the required meme image as a static frontend asset under frontend/public/assets/generated and render it in the \"Yes\" confirmation view.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The generated meme image file exists in frontend/public/assets/generated",
+        "Frontend references the static asset directly (no backend image serving)",
+        "The image is displayed only after \"Yes\" is clicked/tapped"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/components/ui (compose them instead).",
+    "Do not edit frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx (immutable paths).",
+    "Do not add any third-party authentication or external service dependencies; the experience must run client-side only."
+  ],
+  "nonGoals": [
+    "Building a multi-page site, navigation, or additional app features beyond the Valentine prompt",
+    "Storing user responses in the backend or adding any Motoko canister logic",
+    "Adding real-time features, messaging, or social media integrations"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Meme-style image with a cute romantic vibe and the caption text \"Good choice\" (valentine-meme-good-choice.dim_1024x1024.png)"
+    ],
+    "edits": []
+  }
+}

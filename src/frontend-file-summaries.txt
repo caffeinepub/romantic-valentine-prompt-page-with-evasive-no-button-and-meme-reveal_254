@@ -1,0 +1,6 @@
+{
+  "frontend/src/App.tsx": "Main Valentine's Day interactive page component with evasive \"No\" button logic using separate handlers for pointer and touch events, \"Yes\" confirmation flow, and romantic pink/white themed UI with floating hearts animation.",
+  "frontend/src/index.css": "Global styles defining romantic pink and white OKLCH color system, custom animations (float, heartbeat, fade-in, pulse-slow), and utility classes for the Valentine theme.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic color palette tokens, Inter font family, and custom theme utilities for the Valentine's Day design system.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are required for this client-side only application."
+}

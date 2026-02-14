@@ -1,0 +1,113 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine prompt single-page UI with evasive No button and meme reveal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Render a single-purpose Valentine prompt screen with the question and exactly two options (Yes/No).",
+      "acceptanceCriteria": [
+        "The page displays the question text: \"Will you be my Valentine?\"",
+        "Two buttons are visible: \"Yes\" and \"No\"",
+        "No additional primary actions or navigation are present"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page React view that renders the centered prompt text \"Will you be my Valentine?\" and exactly two actions: \"Yes\" and \"No\" (no extra navigation or primary actions). Use the shadcn-ui Button component for consistent button styling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make the \"No\" button evasive on hover and touch/pointer interactions while staying visible and within the viewport.",
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto/near the \"No\" button causes it to reposition away before it can be clicked",
+        "On iPad/touch devices, attempting to tap the \"No\" button causes it to reposition away (e.g., on touchstart/pointerdown)",
+        "The \"No\" button remains visible on-screen (does not disappear permanently) and does not move outside the viewport"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement evasive behavior for the \"No\" button using pointer-aware events (e.g., onMouseEnter/onPointerDown or similar) and randomized repositioning constrained to the visible container bounds so it stays on-screen and visible. Ensure the move happens early enough to prevent clicks, and works on iPad Chrome touch interactions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On \"Yes\", transition to a confirmed state that shows the meme image and the text \"Good choice\" persistently.",
+      "acceptanceCriteria": [
+        "Clicking/tapping \"Yes\" replaces (or overlays) the prompt with a meme image",
+        "The text \"Good choice\" is clearly visible alongside the meme image",
+        "After clicking \"Yes\", the UI stays in the confirmed state (no accidental reset)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add client-side state for the confirmed \"Yes\" flow; on click/tap, replace/overlay the prompt with a confirmation view that renders the meme image plus clearly visible text \"Good choice\" and does not reset without a full page refresh."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a cohesive romantic pink-and-white theme with clean, centered layout and subtle decorative accents.",
+      "acceptanceCriteria": [
+        "The primary background and UI styling use a pink-and-white palette",
+        "Layout is centered and visually simple (single purpose screen)",
+        "Typography and UI accents feel cohesive and romantic without adding extra features"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling to establish a pink-and-white romantic theme (background, typography, spacing, subtle decorative accents) while keeping the layout clean and single-purpose. Use existing global styling entry point only (this file is imported by the app)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply a simple centered layout and romantic styling via Tailwind classes and/or global styles (no new pages/routes). If using shadcn-ui components (e.g., Button), verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Ensure the UI and interactions are responsive and touch-friendly for iPad Chrome, with no reliance on hover-only behavior.",
+      "acceptanceCriteria": [
+        "UI fits and remains usable on common iPad viewport sizes in portrait and landscape",
+        "Buttons meet touch-friendly sizing (no tiny tap targets)",
+        "All key interactions (No evasion, Yes reveal) work using touch input"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure responsive sizing and spacing for iPad portrait/landscape, including touch-friendly button sizes and layout that does not overflow. Ensure the evasive \"No\" logic is triggered by pointer/touch interactions (not hover-only). Use the shadcn-ui Button component for accessible sizing defaults as appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add the required generated meme image as a static asset and render it only after \"Yes\" is clicked.",
+      "acceptanceCriteria": [
+        "The generated meme image file exists in frontend/public/assets/generated",
+        "Frontend references the static asset directly (no backend image serving)",
+        "The image is displayed only after \"Yes\" is clicked/tapped"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-meme-good-choice.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated static meme image asset at this exact path so it can be referenced directly by the frontend after the \"Yes\" confirmation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the confirmation view to render the static asset at frontend/public/assets/generated/valentine-meme-good-choice.dim_1024x1024.png only after \"Yes\" is clicked/tapped, alongside the visible text \"Good choice\"."
+        }
+      ]
+    }
+  ]
+}
